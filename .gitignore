@@ -1,0 +1,30 @@
+# Gradle / build outputs
+build/
+app/build/
+.gradle/
+local.properties
+
+# Generated package artifacts
+dist/
+*.apk
+*.aab
+
+# Local signing material
+*.jks
+*.keystore
+keystore/
+
+# Local device identity and test data (must never be committed)
+harness-identity/
+tools/testdata/
+tools/received/
+tools/received2/
+tools/received-http/
+tools/jvmtest/out/
+tools/jvmtest/identity/
+tools/device/
+tools/out/
+
+# OS junk
+Thumbs.db
+.DS_Store
