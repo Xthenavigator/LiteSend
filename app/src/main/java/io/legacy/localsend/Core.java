@@ -277,7 +277,7 @@ public final class Core implements Discovery.Listener, ReceiveServer.Listener {
         sb.append("\n状态: ").append(serverStatus);
         if (error != null) sb.append("\n注意: ").append(error);
         if (identity != null && identity.fingerprint.length() >= 16) {
-            sb.append("\n指纹: ").append(identity.fingerprint.substring(0, 16)).append("…");
+            //sb.append("\n指纹: ").append(identity.fingerprint.substring(0, 16)).append("…");
         }
         return sb.toString();
     }

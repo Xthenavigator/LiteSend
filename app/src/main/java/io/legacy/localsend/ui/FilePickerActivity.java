@@ -72,6 +72,7 @@ public class FilePickerActivity extends Activity {
         listView.setOnItemClickListener(new AdapterView.OnItemClickListener() {
             @Override
             public void onItemClick(AdapterView<?> parent, View view, int position, long id) {
+                if (position < 0 || position >= entries.size()) return;
                 Entry entry = entries.get(position);
                 if (entry.dir) {
                     loadDir(entry.file);

@@ -492,7 +492,7 @@ public class MainActivity extends Activity implements Core.Listener {
         systemPickerBox.setChecked(core.settings.systemFilePicker());
         lightTextBox.setChecked(core.settings.lightText());
         StringBuilder info = new StringBuilder();
-        info.append("版本: 1.0 (minSdk 14)\n");
+        info.append("版本: 1.2 (minSdk 14)\n");
         info.append("指纹: ").append(core.getFingerprint()).append('\n');
         info.append("接收目录: ").append(io.legacy.localsend.core.Paths.downloadDir());
         info.append('\n');
