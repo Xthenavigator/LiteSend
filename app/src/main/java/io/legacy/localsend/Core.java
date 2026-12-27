@@ -6,7 +6,6 @@ import android.app.PendingIntent;
 import android.content.Context;
 import android.content.Intent;
 import android.net.wifi.WifiManager;
-import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
 import android.os.PowerManager;
@@ -549,10 +548,10 @@ public final class Core implements Discovery.Listener, ReceiveServer.Listener {
         NotificationManager manager = (NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE);
         if (success) {
             Notification.Builder builder = baseNotification("接收完成", "已保存到 " + message);
-            manager.notify(NOTIFICATION_RECEIVE, builder.build());
+            manager.notify(NOTIFICATION_RECEIVE, NotificationCompatLite.build(builder));
         } else {
             Notification.Builder builder = baseNotification("接收已停止", message);
-            manager.notify(NOTIFICATION_RECEIVE, builder.build());
+            manager.notify(NOTIFICATION_RECEIVE, NotificationCompatLite.build(builder));
         }
     }
 
@@ -570,7 +569,7 @@ public final class Core implements Discovery.Listener, ReceiveServer.Listener {
         addLog("收到 " + senderAlias + " 的消息: " + message);
         addActivity(true, "消息 · " + senderAlias, message);
         ((NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE))
-                .notify(NOTIFICATION_MESSAGE, builder.build());
+                .notify(NOTIFICATION_MESSAGE, NotificationCompatLite.build(builder));
     }
 
     public List<String> getRecentMessages() {
@@ -627,7 +626,7 @@ public final class Core implements Discovery.Listener, ReceiveServer.Listener {
                         notifySendFinished(false, message);
                         Notification.Builder builder = baseNotification("发送失败", message);
                         ((NotificationManager) context.getSystemService(Context.NOTIFICATION_SERVICE))
-                                .notify(NOTIFICATION_SEND, builder.build());
+                                .notify(NOTIFICATION_SEND, NotificationCompatLite.build(builder));
                     }
 
                     @Override
@@ -671,10 +670,7 @@ public final class Core implements Discovery.Listener, ReceiveServer.Listener {
                 .setAutoCancel(true)
                 .setContentIntent(PendingIntent.getActivity(context, 0,
                         new Intent(context, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT));
-        if (Build.VERSION.SDK_INT >= 16) {
-            Notification.BigTextStyle style = new Notification.BigTextStyle().bigText(text);
-            builder.setStyle(style);
-        }
+        NotificationCompatLite.applyBigTextStyle(builder, text);
         return builder;
     }
 
@@ -693,7 +689,7 @@ public final class Core implements Discovery.Listener, ReceiveServer.Listener {
         } else {
             builder.setProgress(0, 0, true);
         }
-        manager.notify(NOTIFICATION_RECEIVE, builder.build());
+        manager.notify(NOTIFICATION_RECEIVE, NotificationCompatLite.build(builder));
     }
 
     private void showSendingNotification(String title, int progress, String fileName) {
@@ -711,7 +707,7 @@ public final class Core implements Discovery.Listener, ReceiveServer.Listener {
         } else {
             builder.setProgress(0, 0, true);
         }
-        manager.notify(NOTIFICATION_SEND, builder.build());
+        manager.notify(NOTIFICATION_SEND, NotificationCompatLite.build(builder));
     }
 
     public void updateForegroundNotification() {
@@ -723,7 +719,7 @@ public final class Core implements Discovery.Listener, ReceiveServer.Listener {
                 .setOngoing(true)
                 .setContentIntent(PendingIntent.getActivity(context, 0,
                         new Intent(context, MainActivity.class), PendingIntent.FLAG_UPDATE_CURRENT));
-        manager.notify(NOTIFICATION_FOREGROUND, builder.build());
+        manager.notify(NOTIFICATION_FOREGROUND, NotificationCompatLite.build(builder));
     }
 }
 
